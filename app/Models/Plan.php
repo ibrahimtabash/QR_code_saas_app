@@ -1,0 +1,19 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Model;
+
+class Plan extends Model
+{
+    protected $fillable = [
+        'name',
+        'number_of_qrcodes',
+        'price',
+        'price_id',
+    ];
+
+    public function subscription() {
+        return $this->hasMany(Subscription::class);
+    }
+}
